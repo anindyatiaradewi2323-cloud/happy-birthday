@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday, My Favorite Person!</title>
+    <style>
+        /* --- BLACKPINK VIBES CSS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:italic,wght@700&display=swap');
+
+        :root {
+            --pink: #ff85a1;
+            --dark-pink: #f06292;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.8s ease;
+        }
+
+        .hidden { display: none !important; opacity: 0; }
+
+        /* Welcome Page */
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--pink);
+            margin-bottom: 10px;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: var(--pink);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 133, 161, 0.4);
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-main:hover {
+            background: var(--white);
+            transform: scale(1.1);
+        }
+
+        /* Game Board Styling */
+        #game-board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 20px auto;
+            position: relative;
+            background: var(--dark-gray);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid var(--pink);
+        }
+
+        .box {
+            width: 60px;
+            height: 60px;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            position: relative;
+            color: #444;
+        }
+
+        .box.special { color: var(--pink); font-weight: bold; }
+        .box.ladder::after { content: '🪜'; position: absolute; font-size: 1.2rem; bottom: 2px; right: 2px; }
+        .box.snake::after { content: '🐍'; position: absolute; font-size: 1.2rem; bottom: 2px; right: 2px; }
+
+        .pion {
+            font-size: 2rem;
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            filter: drop-shadow(0 0 5px var(--pink));
+        }
+
+        /* Text & Wishes */
+        .lyrics-quote {
+            font-style: italic;
+            color: var(--pink);
+            margin: 20px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .wishes-text {
+            max-width: 600px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 900px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid var(--dark-gray);
+            transition: 0.4s;
+        }
+
+        .gallery-grid img:hover {
+            border-color: var(--pink);
+            transform: translateY(-10px);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate { animation: fadeUp 1.2s forwards; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="iris.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page-1" class="container">
+        <h1 class="welcome-title">For You.</h1>
+        <p style="letter-spacing: 3px; margin-bottom: 30px;">A little gift for my favorite boy.</p>
+        <button class="btn-main" onclick="startApp()">Open Heart</button>
+    </div>
+
+    <div id="page-2" class="container hidden">
+        <h2 style="color: var(--pink);">Labyrinth of Love</h2>
+        <p>Reach the end to see my message!</p>
+        
+        <div id="game-container" style="position: relative;">
+            <div id="pion-love" class="pion">❤️</div>
+            <div id="game-board"></div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <p id="game-info" style="min-height: 40px; color: var(--pink);">Click the dice to start!</p>
+            <button class="btn-main" id="dice-btn" onclick="playGame()">🎲 Roll Dice</button>
+        </div>
+    </div>
+
+    <div id="page-3" class="container hidden">
+        <h1 style="color: var(--pink); font-size: 3rem;">18.</h1>
+        <div class="lyrics-quote">"And I'd give up forever to touch you, 'cause I know that you feel me somehow..."</div>
+        
+        <div class="wishes-text animate">
+            <p><b>Happy 18th Birthday, Sayang!</b></p>
+            <p>Selamat menempuh usia yang baru. Di angka 18 ini, aku berdoa supaya kamu panjang umur, rajin, bertanggung jawab, lebih dewasa dan tercapai semua mimpimu. I'll be always by your side!</p>
+            <p>Terima kasih udah lahir ke dunia dan menjadi bagian terindah dalam hidupku. Seperti lagu <i>Iris</i>, aku pengen kamu tau kalau aku menghargai setiap detik sama kamu. <i>You're the closest to heaven that I'll ever be.</i></p>
+            <p>Stay healthy, stay happy, and stay as the amazing person I fell in love with.</p>
+        </div>
+        
+        <button class="btn-main" style="margin-top: 40px;" onclick="showPage(4)">Our Moments ➡️</button>
+    </div>
+
+    <div id="page-4" class="container hidden">
+        <h2 style="color: var(--pink); margin-bottom: 30px;">Through The Lens</h2>
+        <div class="gallery-grid">
+            <img src="foto1.jpg" alt="1">
+            <img src="foto2.jpg" alt="2">
+            <img src="foto3.jpg" alt="3">
+            <img src="foto4.jpg" alt="4">
+            <img src="foto5.jpg" alt="5">
+            <img src="foto6.jpg" alt="6">
+            <img src="foto7.jpg" alt="7">
+            <img src="foto8.jpg" alt="8">
+            <img src="foto9.jpg" alt="9">
+        </div>
+        <button class="btn-main" style="margin-top: 30px;" onclick="showPage(5)">One Last Thing</button>
+    </div>
+
+    <div id="page-5" class="container hidden">
+        <h1 class="welcome-title">Thank You.</h1>
+        <p style="font-style: italic;">"I just want you to know who I am."</p>
+        <p style="margin-top: 50px; color: var(--pink);">I love you more than words can say.</p>
+        <p>❤️</p>
+    </div>
+
+    <script>
+        // --- LOGIC ---
+        const music = document.getElementById('bg-music');
+        let currentPos = 1;
+        const totalTiles = 25; // 5x5 board
+
+        // Definisi Ular dan Tangga
+        const ladders = { 3: 11, 8: 18, 10: 15 };
+        const snakes = { 17: 7, 22: 12, 24: 2 };
+
+        const questions = [
+            "Apa hal pertama yang bikin kamu suka sama aku?",
+            "Sebutkan satu janji yang mau kamu tepati tahun ini!",
+            "Apa mimpi terbesar kamu di usia 18 ini?",
+            "Kiss jauh dulu buat aku sebelum lanjut!",
+            "Apa lagu yang paling ngingetin kamu tentang kita?"
+        ];
+
+        function startApp() {
+            music.play();
+            showPage(2);
+            initBoard();
+            updatePion();
+        }
+
+        function showPage(num) {
+            document.querySelectorAll('.container').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + num).classList.remove('hidden');
+        }
+
+        function initBoard() {
+            const board = document.getElementById('game-board');
+            board.innerHTML = '';
+            for (let i = 1; i <= totalTiles; i++) {
+                const tile = document.createElement('div');
+                tile.className = 'box';
+                tile.id = 'tile-' + i;
+                tile.innerHTML = `<span>${i}</span>`;
+                
+                if (ladders[i]) tile.classList.add('ladder', 'special');
+                if (snakes[i]) tile.classList.add('snake', 'special');
+                
+                board.appendChild(tile);
+            }
+        }
+
+        function updatePion() {
+            const targetTile = document.getElementById('tile-' + currentPos);
+            const pion = document.getElementById('pion-love');
+            const rect = targetTile.getBoundingClientRect();
+            const boardRect = document.getElementById('game-board').getBoundingClientRect();
+
+            pion.style.left = (targetTile.offsetLeft + 10) + 'px';
+            pion.style.top = (targetTile.offsetTop + 5) + 'px';
+        }
+
+        function playGame() {
+            const dice = Math.floor(Math.random() * 3) + 1;
+            let nextPos = currentPos + dice;
+
+            if (nextPos > totalTiles) nextPos = totalTiles;
+            
+            currentPos = nextPos;
+            updatePion();
+
+            let infoText = `You rolled a ${dice}! `;
+            
+            setTimeout(() => {
+                if (ladders[currentPos]) {
+                    infoText += "YEAY! You found a ladder! 🪜";
+                    currentPos = ladders[currentPos];
+                } else if (snakes[currentPos]) {
+                    infoText += "Oh no! A snake! 🐍";
+                    currentPos = snakes[currentPos];
+                } else {
+                    const q = questions[Math.floor(Math.random() * questions.length)];
+                    infoText += `<br><small style="color:white">Q: ${q}</small>`;
+                }
+                
+                document.getElementById('game-info').innerHTML = infoText;
+                updatePion();
+
+                if (currentPos >= totalTiles) {
+                    document.getElementById('dice-btn').disabled = true;
+                    setTimeout(() => showPage(3), 2000);
+                }
+            }, 600);
+        }
+    </script>
+</body>
+</html>
